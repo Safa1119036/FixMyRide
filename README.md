@@ -87,3 +87,13 @@ Replace `YOUR-USERNAME` with the GitHub username that owns the repository.
 - Do not commit `.env`, production secrets, or the local SQLite database.
 - Use PostgreSQL in production by setting `DATABASE_URL` and `DJANGO_DEBUG=False`.
 - Leaflet.js map integration is intentionally scheduled for Week 2, consistent with the proposal's development phases.
+
+### Optional one-command setup
+After extracting the project, open PowerShell in the project folder and run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\setup_week1.ps1
+```
+
+The script creates the virtual environment, installs packages, creates `.env`, generates migrations, applies the database schema, and runs Django's system check. It does not create the superuser automatically.
