@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}FixMyRide | Vehicle Service Made Simple{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container py-5 py-lg-6">
+    <div class="row align-items-center min-vh-50 g-5">
+      <div class="col-lg-7">
+        <span class="eyebrow"><i class="bi bi-shield-check me-2"></i>VEHICLE SERVICE & REPAIR MANAGEMENT</span>
+        <h1 class="display-3 fw-bold text-white mt-3">Your vehicle deserves <span class="text-warning">better care.</span></h1>
+        <p class="lead text-white-50 mt-3 mb-4">Find trusted service centers, organize your vehicle details, and keep every repair journey transparent — all in one place.</p>
+        <div class="d-flex flex-wrap gap-3">
+          {% if user.is_authenticated %}<a class="btn btn-warning btn-lg fw-semibold" href="{% url 'accounts:dashboard' %}">Open dashboard <i class="bi bi-arrow-right ms-1"></i></a>{% else %}<a class="btn btn-warning btn-lg fw-semibold" href="{% url 'accounts:register' %}">Get started <i class="bi bi-arrow-right ms-1"></i></a><a class="btn btn-outline-light btn-lg" href="{% url 'accounts:login' %}">Log in</a>{% endif %}
+        </div>
+      </div>
+      <div class="col-lg-5"><div class="hero-card"><div class="hero-icon"><i class="bi bi-car-front-fill"></i></div><h3 class="fw-bold">Everything about your ride.</h3><p class="text-secondary mb-4">A single platform for service booking, repair updates, and digital service history.</p><div class="feature-line"><i class="bi bi-calendar2-check"></i><span>Easy appointment booking</span></div><div class="feature-line"><i class="bi bi-clipboard2-pulse"></i><span>Repair progress visibility</span></div><div class="feature-line"><i class="bi bi-receipt"></i><span>Clear service records</span></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="container py-5">
+  <div class="text-center mb-4"><span class="section-kicker">HOW IT WORKS</span><h2 class="fw-bold mt-2">Vehicle care, without the confusion</h2><p class="text-secondary">The core FixMyRide experience, designed around vehicle owners.</p></div>
+  <div class="row g-4">
+    <div class="col-md-4"><div class="info-card h-100"><div class="info-icon"><i class="bi bi-geo-alt"></i></div><h5>Find a service center</h5><p class="text-secondary mb-0">Discover service providers and the services they offer.</p></div></div>
+    <div class="col-md-4"><div class="info-card h-100"><div class="info-icon"><i class="bi bi-calendar-check"></i></div><h5>Book a service</h5><p class="text-secondary mb-0">Choose a suitable service and appointment time for your vehicle.</p></div></div>
+    <div class="col-md-4"><div class="info-card h-100"><div class="info-icon"><i class="bi bi-activity"></i></div><h5>Track the repair</h5><p class="text-secondary mb-0">Follow repair progress and keep a record of completed work.</p></div></div>
+  </div>
+</section>
+{% endblock %}

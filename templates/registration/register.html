@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Create account | FixMyRide{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card auth-card-wide"><div class="text-center mb-4"><div class="auth-icon"><i class="bi bi-person-plus"></i></div><h2 class="fw-bold mt-3">Create your account</h2><p class="text-secondary">Start managing your vehicle services in one place.</p></div>
+<form method="post" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="row g-3">
+  {% for field in form %}<div class="col-md-{% if field.name == 'username' or field.name == 'email' or field.name == 'password1' or field.name == 'password2' %}12{% else %}6{% endif %}"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>{% endfor %}
+  </div>
+  <button class="btn btn-warning btn-lg w-100 fw-semibold mt-4" type="submit">Create account <i class="bi bi-arrow-right ms-1"></i></button>
+</form><p class="text-center text-secondary mt-4 mb-0">Already registered? <a href="{% url 'accounts:login' %}">Log in</a></p></div></div>
+{% endblock %}

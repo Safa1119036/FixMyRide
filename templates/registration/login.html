@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Log in | FixMyRide{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card"><div class="text-center mb-4"><div class="auth-icon"><i class="bi bi-person-check"></i></div><h2 class="fw-bold mt-3">Welcome back</h2><p class="text-secondary">Log in to continue to FixMyRide.</p></div>
+<form method="post" novalidate>{% csrf_token %}{% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="mb-3"><label class="form-label" for="id_username">Username</label><input class="form-control form-control-lg" type="text" name="username" id="id_username" autocomplete="username" required value="{{ form.username.value|default:'' }}">{% for error in form.username.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+  <div class="mb-3"><label class="form-label" for="id_password">Password</label><input class="form-control form-control-lg" type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+  <button class="btn btn-dark btn-lg w-100 mt-2" type="submit">Log in <i class="bi bi-arrow-right ms-1"></i></button>
+</form><p class="text-center text-secondary mt-4 mb-0">New to FixMyRide? <a href="{% url 'accounts:register' %}">Create an account</a></p></div></div>
+{% endblock %}
