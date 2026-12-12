@@ -63,18 +63,14 @@ Open:
 
 ## GitHub — first Week 1 push
 
-Create an empty GitHub repository named `FixMyRide` (do not add a README, license, or .gitignore if prompted). Then run these commands from the project folder:
+This Week 1 package already contains a local Git repository with the initial commits on the `main` branch. Create an **empty** GitHub repository named `FixMyRide` (do not add a README, license, or .gitignore if prompted). Then run these commands from the extracted project folder:
 
 ```powershell
-git init
-git add .
-git commit -m "Week 1: FixMyRide project foundation and authentication"
-git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/FixMyRide.git
 git push -u origin main
 ```
 
-Replace `YOUR-USERNAME` with the GitHub username that owns the repository.
+Replace `YOUR-USERNAME` with the GitHub username that owns the repository. If you extract only the source files without the hidden `.git` folder, initialize and commit first using `git init`, `git add .`, and `git commit -m "Week 1: FixMyRide project foundation and authentication"`, then rename the branch to `main` before adding the remote.
 
 ## Four-week delivery roadmap
 - **Week 1:** Project setup, foundational database models, authentication, GitHub push.
